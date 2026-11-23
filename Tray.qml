@@ -241,11 +241,13 @@ BarWidget {
   // hides itself, chevron included, which would leave the widgets that hide
   // with the tray drawer (TrayFollower) nothing to reveal them. With such a
   // widget next to it, the tray stays up and shows a chevron of its own.
-  // The ModuleSlot hosting this widget (widget -> Loader -> ModuleSlot).
+  // The ModuleSlot hosting this widget (widget -> Loader -> ModuleSlot; since
+  // Omarchy 4.5 a WidgetHost in between, drawn in its slot, `owner`).
   readonly property var slot: {
     var p = root.parent
     for (var i = 0; i < 4 && p; i++) {
-      if (p.moduleName !== undefined && p.activeItem !== undefined) return p
+      if (p.moduleName !== undefined && p.activeItem !== undefined)
+        return p.owner !== undefined ? p.owner : p
       p = p.parent
     }
     return null
